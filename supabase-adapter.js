@@ -53,7 +53,7 @@
     if(!userData?.user?.id)throw new Error('Your MHA session has expired. Sign in again, then upload the image.');
     const path=`${userData.user.id}/${String(productId).replace(/[^a-zA-Z0-9_-]/g,'_')}-${crypto.randomUUID()}.${ext}`;
     const {error}=await sb.storage.from('mha-product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:mime});
-    if(error)throw new Error(error.message||'Supabase image upload failed. Check that the mha-product-images bucket and its upload policy exist.');
+    if(error){const raw=error.message||String(error);if(/bucket not found|not found/i.test(raw))throw new Error('Product image storage is not set up in this Supabase project. Admin must run MHA_PRODUCT_IMAGE_STORAGE_SETUP.sql once in Supabase SQL Editor, then retry.');if(/row-level security|permission denied|not allowed/i.test(raw))throw new Error('Image upload permission is missing. Admin must run MHA_PRODUCT_IMAGE_STORAGE_SETUP.sql in Supabase SQL Editor.');throw new Error('Image upload failed: '+raw)}
     const {data}=sb.storage.from('mha-product-images').getPublicUrl(path);
     if(!data?.publicUrl)throw new Error('Image uploaded but its public URL could not be created.');
     return data.publicUrl;
