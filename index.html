@@ -27,7 +27,7 @@
 @media(max-width:600px){.table th,.table td{font-size:12px;padding:7px}.wrap{padding:9px}.card{padding:13px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="./supabase-adapter.js?v=67" defer></script>
+<script src="./supabase-adapter.js?v=68" defer></script>
 
 <style>
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);padding:8px 0;overflow-x:auto;display:flex;gap:8px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav .btn{flex:0 0 auto}.nav .btn.active{background:#176c3e;color:#fff;box-shadow:0 5px 14px rgba(22,108,62,.22)}
@@ -136,6 +136,15 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 .mha-of-no-image{min-height:120px;border:1px dashed #cfe2d5;color:#708477;font-size:13px;font-weight:650;cursor:default}
 </style>
 
+
+<style id="mha-confirm-dialog">
+.mha-confirm-layer{position:fixed;inset:0;z-index:11000;background:rgba(8,30,18,.52);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.mha-confirm-card{width:min(100%,360px);background:#fff;border:1px solid #cfe5d7;border-radius:20px;padding:22px 18px;box-shadow:0 18px 50px #102b1b35;text-align:center}
+.mha-confirm-mark{width:42px;height:42px;border-radius:50%;margin:0 auto 10px;background:#fff3e9;color:#a65a20;display:grid;place-items:center;font-size:22px;font-weight:900}
+.mha-confirm-card h3{margin:5px 0 8px;color:#174f34}.mha-confirm-card p{color:#63766a;line-height:1.5;font-size:14px}
+.mha-confirm-actions{display:flex;gap:9px;margin-top:18px}.mha-confirm-actions button{flex:1;min-height:44px;border-radius:11px;font-weight:800;border:1px solid #d2e6d9;background:#f1faf4;color:#176c3e}.mha-confirm-actions .mha-confirm-ok{background:#b84343;border-color:#b84343;color:#fff}
+</style>
+
 </head><body>
 <div id="app"><div class="login"><div class="card login-card"><div class="brand"><img src="./icon-192.png?v=61" alt="MHA App Logo" style="width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;padding:2px;border:1px solid #d8eadf"><div><h1>MHA</h1><div class="muted">WASI MEDICOS</div></div></div><div class="notice mha-loading" role="status">MHA is loading</div></div></div></div>
 <style id="mha-v34-green-theme">:root{--b:#1c8b4a;--b2:#176b40;--ice:#eaf7ef;--ink:#183b2a;--muted:#668273;--line:#cfe8d7;--teal:#279b68}body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)}.card{box-shadow:0 10px 28px rgba(33,139,85,.08)}.btn.primary{background:linear-gradient(135deg,#1c8b4a,#176b40)!important;color:#fff!important;border-color:#176b40!important}.btn.soft{background:#eaf7ef!important;color:#176b40!important;border-color:#cfe8d7!important}.nav{background:rgba(250,255,251,.96)}.nav .btn{background:#eaf7ef;color:#176b40;border-color:#cfe8d7}.nav .btn.active{background:linear-gradient(135deg,#176b40,#1c8b4a)!important;color:#fff!important}.notice{background:#eff9f2;border-color:#cfe8d7}.field input,.field select,.field textarea{background:#fbfffc;border-color:#cfe8d7}.dash-blue{background:linear-gradient(135deg,#1c8b4a,#176b40)}.pill{background:#eaf7ef;color:#176b40}@media print{@page{size:letter portrait;margin:.35in}#supplierReport{width:8.5in!important;min-height:11in!important;margin:0!important;box-shadow:none!important}}</style>
@@ -143,8 +152,8 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 <style id="mha-v51-compact-date-menu">
 .mha-date-menu select{font-size:12px;font-weight:700;color:#17452b;outline:none;min-width:0}.mha-date-menu button[data-date-plus],.mha-date-menu button[data-date-minus]{font-weight:800;box-shadow:none;cursor:pointer}.mha-date-menu button[data-date-plus]:active,.mha-date-menu button[data-date-minus]:active{transform:scale(.96);background:#d9f0df}.mha-date-host input[type=date]{min-width:0}.mha-date-host>button{white-space:nowrap}@media(max-width:420px){.mha-date-menu{left:0;max-width:calc(100vw - 24px)}.mha-date-menu select{font-size:11px;padding:7px 2px!important}}
 </style>
-<script src="./app.js?v=67" defer></script>
-<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=67",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
+<script src="./app.js?v=68" defer></script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=68",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
 
 <style id="mha-v58-compact-controls">.field{margin:8px 0}.field label{font-size:13px;margin-bottom:4px}.field input,.field select,.field textarea{padding:9px 10px;border-radius:10px;font-size:14px;min-height:38px}.btn{padding:8px 12px}.mha-of-name{font-size:14px}.mha-of-card{padding:8px}.mha-of-img{height:145px}@media(min-width:700px){.mha-of-img{height:175px}}#chooseProductImage{min-height:40px}</style>
 

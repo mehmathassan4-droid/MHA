@@ -1,14 +1,12 @@
-MHA — CURRENT CLEAN RELEASE
+MHA CURRENT RELEASE
+Included: app source, Supabase adapter, service worker, manifest, icons, required SQL setup scripts, and editable invoice template.
 
-This is the single current app package. Keep this ZIP as the current working copy.
-Package contents are only the app source, required icons/assets, existing setup SQL files, and editable invoice template.
+Changes:
+- Order Form product image resolution supports legacy URL/data/path fields and Supabase public storage paths.
+- Image load failures display an actionable message instead of a blank image.
+- Store Prices uses MHA-styled searchable store/product tile menus. All Stores / Default Price and All Products are full-width green tiles; store/product choices use compact 3-column tiles.
+- TP Discount uses MHA-styled selection tiles.
+- Store Price delete confirmation uses an MHA-styled dialog.
+- Service worker cache version bumped to ensure updated app assets are fetched.
 
-Focused corrections:
-- Order Form merges Supabase product records with cached image metadata by product ID.
-- Recognizes common image field names and nested image metadata.
-- Uses cached product records only if remote product list is empty or unavailable.
-- Decorative Developed By credit appears only in the MHA logo/About panel.
-- General page footer remains discreet.
-- Service-worker cache key and app script URLs updated so the browser fetches the current app files instead of retaining older cached JavaScript.
-
-No GST formulas, price calculations, authentication settings, Supabase project URL/key, or existing database records intentionally changed.
+No GST calculation formulas, pricing math, authentication flow, Supabase project URL/key, or existing business data were intentionally changed.
