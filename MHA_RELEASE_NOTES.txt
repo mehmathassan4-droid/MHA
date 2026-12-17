@@ -1,0 +1,14 @@
+MHA — CURRENT CLEAN RELEASE
+
+This is the single current app package. Keep this ZIP as the current working copy.
+Package contents are only the app source, required icons/assets, existing setup SQL files, and editable invoice template.
+
+Focused corrections:
+- Order Form merges Supabase product records with cached image metadata by product ID.
+- Recognizes common image field names and nested image metadata.
+- Uses cached product records only if remote product list is empty or unavailable.
+- Decorative Developed By credit appears only in the MHA logo/About panel.
+- General page footer remains discreet.
+- Service-worker cache key and app script URLs updated so the browser fetches the current app files instead of retaining older cached JavaScript.
+
+No GST formulas, price calculations, authentication settings, Supabase project URL/key, or existing database records intentionally changed.
