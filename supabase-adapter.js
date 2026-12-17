@@ -34,7 +34,7 @@
   const db={collection:n=>new Query(n),batch:()=>{const ops=[];return {set:(r,d,o)=>ops.push(()=>r.set(d,o)),update:(r,d)=>ops.push(()=>r.update(d)),delete:r=>ops.push(()=>r.delete()),commit:async()=>{for(const f of ops)await f();return true;}};}};
   db.enablePersistence=async()=>{};
   const auth={
-    onAuthStateChanged(cb){let live=true,initialDelivered=false,lastUid=null;const {data:{subscription}}=sb.auth.onAuthStateChange((_e,s)=>{if(!live)return;if(_e==='PASSWORD_RECOVERY'){window.__mhaRecovery=true;cb(mapUser(s?.user));return;}/* TOKEN_REFRESHED can fire when a mobile browser returns from Gallery. Re-rendering the app here destroys the unsaved form and sends the user to Dashboard. Only auth-state transitions may trigger the app router. */if(_e==='INITIAL_SESSION'){if(initialDelivered)return;initialDelivered=true;lastUid=s?.user?.id||null;cb(mapUser(s?.user));return;}if(_e==='SIGNED_IN'||_e==='SIGNED_OUT'||_e==='USER_UPDATED'){const nextUid=s?.user?.id||null;if(_e==='USER_UPDATED'&&nextUid===lastUid)return;lastUid=nextUid;cb(mapUser(s?.user));}});return()=>{live=false;subscription.unsubscribe();}},
+    onAuthStateChanged(cb){let live=true,initialDelivered=false,lastUid=null;const {data:{subscription}}=sb.auth.onAuthStateChange((_e,s)=>{if(!live)return;if(_e==='PASSWORD_RECOVERY'){window.__mhaRecovery=true;cb(mapUser(s?.user));return;}/* TOKEN_REFRESHED can fire when a mobile browser returns from Gallery. Re-rendering the app here destroys the unsaved form and sends the user to Dashboard. Only auth-state transitions may trigger the app router. */if(_e==='INITIAL_SESSION'){if(initialDelivered)return;initialDelivered=true;lastUid=s?.user?.id||null;cb(mapUser(s?.user));return;}if(_e==='SIGNED_IN'||_e==='SIGNED_OUT'||_e==='USER_UPDATED'){const nextUid=s?.user?.id||null;/* A mobile gallery can resume auth with SIGNED_IN for the SAME user. Ignore it so the active form is not destroyed. */if(nextUid===lastUid)return;lastUid=nextUid;cb(mapUser(s?.user));}});return()=>{live=false;subscription.unsubscribe();}},
     async signInWithEmailAndPassword(email,password){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;return {user:mapUser(data.user)};},
     async createUserWithEmailAndPassword(email,password,displayName=''){const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName||email.split('@')[0]}}});if(error)throw error;return {user:mapUser(data.user),session:!!data.session};},
     async resetPasswordForEmail(email,redirectTo){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});if(error)throw error;},
@@ -43,14 +43,16 @@
     async currentUser(){const {data}=await sb.auth.getUser();return mapUser(data.user);}
   };
   window.mhaUploadProductImage=async(file,productId)=>{
-    if(!file||!file.type?.startsWith('image/'))throw new Error('Select a valid image.');
-    if(file.size>4*1024*1024)throw new Error('Image must be 4 MB or smaller.');
-    const {data:userData,error:userError}=await sb.auth.getUser();
-    if(userError)throw userError;
-    if(!userData?.user?.id)throw new Error('Your MHA session has expired. Sign in again, then upload the image.');
+    if(!file)throw new Error('Choose a product image first.');
+    if(file.size>4*1024*1024)throw new Error('Image is larger than 4 MB. Choose a smaller image.');
     const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+    const mime=file.type||({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'}[ext]||'');
+    if(!mime.startsWith('image/'))throw new Error('This image format is not supported. Use JPG, PNG or WEBP.');
+    const {data:userData,error:userError}=await sb.auth.getUser();
+    if(userError)throw new Error('Could not verify your MHA login: '+(userError.message||userError));
+    if(!userData?.user?.id)throw new Error('Your MHA session has expired. Sign in again, then upload the image.');
     const path=`${userData.user.id}/${String(productId).replace(/[^a-zA-Z0-9_-]/g,'_')}-${crypto.randomUUID()}.${ext}`;
-    const {error}=await sb.storage.from('mha-product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+    const {error}=await sb.storage.from('mha-product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:mime});
     if(error)throw new Error(error.message||'Supabase image upload failed. Check that the mha-product-images bucket and its upload policy exist.');
     const {data}=sb.storage.from('mha-product-images').getPublicUrl(path);
     if(!data?.publicUrl)throw new Error('Image uploaded but its public URL could not be created.');
