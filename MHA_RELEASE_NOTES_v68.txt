@@ -1,0 +1,8 @@
+MHA v68 targeted update
+
+- Restored compact outer date control; day/month grids now open only inside the MHA date popup. Plus/minus controls remain available for day, month and year.
+- Expiry alert window changed to 120 days. Alert summary includes received, sold and estimated remaining product quantity.
+- Order Form image failure now retries image retrieval through Supabase Storage download using the saved bucket path before showing Image unavailable.
+- Supabase adapter, Supabase URL/key, SQL files, auth flow, GST calculations and price calculations were not edited.
+
+Validation: JavaScript syntax and ZIP integrity checked. Live Supabase records and mobile runtime were not accessible for end-to-end verification.

@@ -120,7 +120,7 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 
 <style id="mha-stable-top-polish">
 .top{position:sticky;top:0;z-index:100;isolation:isolate;overflow:hidden;min-height:82px;padding:9px 10px;margin:0 -2px 13px;border:1px solid rgba(194,224,204,.9);border-radius:0 0 17px 17px;background:linear-gradient(110deg,rgba(255,255,255,.98),rgba(239,250,243,.97) 58%,rgba(226,245,233,.96));box-shadow:0 4px 15px rgba(23,108,62,.09);backdrop-filter:blur(12px)}
-.top:before{content:"";position:absolute;z-index:-1;right:74px;top:-34px;width:165px;height:145px;opacity:.075;background-image:url('./icon-192.png?v=67');background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
+.top:before{content:"";position:absolute;z-index:-1;right:74px;top:-34px;width:165px;height:145px;opacity:.075;background-image:url('./icon-192.png?v=68');background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
 .top:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#176c3e 0%,#55ae77 45%,#d5eddd 100%);opacity:.8;pointer-events:none}
 .top .brand{gap:10px;min-width:0}
 .top .brand img{width:58px!important;height:58px!important;border-radius:15px!important;padding:3px!important;border:1px solid #d7eadf!important;box-shadow:0 2px 8px rgba(23,108,62,.10);background:rgba(255,255,255,.96)!important}
@@ -132,15 +132,36 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 @media(max-width:420px){.top{gap:6px;padding:8px 7px;min-height:72px}.top .brand{gap:7px}.top .brand img{width:49px!important;height:49px!important}.top .brand h1{font-size:19px}.top .brand .muted{font-size:10px}.top .actions{gap:4px}.top .actions .btn{padding:6px 7px;font-size:11px}.top .pill{padding:5px 6px;font-size:9px}}
 </style>
 
+
+<style id="mha-v68-nested-date-picker">
+.mha-date-menu[hidden],[data-date-inner][hidden]{display:none!important}
+.mha-date-head,.mha-date-inner-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.mha-date-head button,.mha-date-inner-head button{border:1px solid #cfe4d5;background:#eaf7ef;color:#176b40;border-radius:8px;padding:4px 10px;font-size:18px;font-weight:800}
+.mha-date-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.mha-date-unit{border:1px solid #d6eadc;border-radius:10px;background:#f2faf4;padding:7px}
+.mha-date-unit>label{display:block;font-size:10px;letter-spacing:.7px;font-weight:850;color:#688171;margin-bottom:5px}
+.mha-date-value{display:grid;grid-template-columns:25px minmax(0,1fr) 25px;align-items:center;gap:3px;text-align:center}
+.mha-date-value button{border:1px solid #c9e1d0;background:#e5f4e9;color:#176b40;border-radius:7px;min-height:31px;font-size:17px;font-weight:850;padding:0}
+.mha-date-value .mha-date-current{font-size:11px;background:#fff;color:#17452b;min-width:0;padding:0 2px}
+.mha-date-value strong{font-size:12px;color:#17452b;overflow:hidden}
+.mha-date-inner{margin-top:9px;padding:8px;border:1px solid #cfe4d5;border-radius:10px;background:#fff;max-height:210px;overflow:auto}
+.mha-date-inner-head{margin-bottom:7px;color:#176b40;font-size:12px}
+.mha-date-menu [data-day-grid]{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mha-date-menu [data-month-grid]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.mha-date-tile,.mha-month-tile{min-width:0;border:1px solid #cfe4d5!important;background:#f4faf6!important;color:#176b40!important;border-radius:7px!important;padding:7px 2px!important;font-size:11px!important;font-weight:750!important}
+.mha-date-tile.active,.mha-month-tile.active{background:#176b40!important;color:#fff!important;border-color:#176b40!important}
+.mha-date-tile:disabled{opacity:.25;cursor:not-allowed}
+.mha-date-foot{margin-top:8px;font-size:10px;color:#6b8273;line-height:1.35}
+</style>
 </head><body>
-<div id="app"><div class="login"><div class="card login-card"><div class="brand"><img src="./icon-192.png?v=67" alt="MHA App Logo" style="width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;padding:2px;border:1px solid #d8eadf"><div><h1>MHA</h1><div class="muted">WASI MEDICOS</div></div></div><div class="notice mha-loading" role="status">MHA is loading</div></div></div></div>
+<div id="app"><div class="login"><div class="card login-card"><div class="brand"><img src="./icon-192.png?v=68" alt="MHA App Logo" style="width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;padding:2px;border:1px solid #d8eadf"><div><h1>MHA</h1><div class="muted">WASI MEDICOS</div></div></div><div class="notice mha-loading" role="status">MHA is loading</div></div></div></div>
 <style id="mha-v34-green-theme">:root{--b:#1c8b4a;--b2:#176b40;--ice:#eaf7ef;--ink:#183b2a;--muted:#668273;--line:#cfe8d7;--teal:#279b68}body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)}.card{box-shadow:0 10px 28px rgba(33,139,85,.08)}.btn.primary{background:linear-gradient(135deg,#1c8b4a,#176b40)!important;color:#fff!important;border-color:#176b40!important}.btn.soft{background:#eaf7ef!important;color:#176b40!important;border-color:#cfe8d7!important}.nav{background:rgba(250,255,251,.96)}.nav .btn{background:#eaf7ef;color:#176b40;border-color:#cfe8d7}.nav .btn.active{background:linear-gradient(135deg,#176b40,#1c8b4a)!important;color:#fff!important}.notice{background:#eff9f2;border-color:#cfe8d7}.field input,.field select,.field textarea{background:#fbfffc;border-color:#cfe8d7}.dash-blue{background:linear-gradient(135deg,#1c8b4a,#176b40)}.pill{background:#eaf7ef;color:#176b40}@media print{@page{size:letter portrait;margin:.35in}#supplierReport{width:8.5in!important;min-height:11in!important;margin:0!important;box-shadow:none!important}}</style>
 
 <style id="mha-v51-compact-date-menu">
 .mha-date-menu select{font-size:12px;font-weight:700;color:#17452b;outline:none;min-width:0}.mha-date-menu button[data-date-plus],.mha-date-menu button[data-date-minus]{font-weight:800;box-shadow:none;cursor:pointer}.mha-date-menu button[data-date-plus]:active,.mha-date-menu button[data-date-minus]:active{transform:scale(.96);background:#d9f0df}.mha-date-host input[type=date]{min-width:0}.mha-date-host>button{white-space:nowrap}@media(max-width:420px){.mha-date-menu{left:0;max-width:calc(100vw - 24px)}.mha-date-menu select{font-size:11px;padding:7px 2px!important}}
 </style>
-<script src="./app.js?v=67" defer></script>
-<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=67",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
+<script src="./app.js?v=68" defer></script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=68",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
 
 <style id="mha-v58-compact-controls">.field{margin:8px 0}.field label{font-size:13px;margin-bottom:4px}.field input,.field select,.field textarea{padding:9px 10px;border-radius:10px;font-size:14px;min-height:38px}.btn{padding:8px 12px}.mha-of-name{font-size:14px}.mha-of-card{padding:8px}.mha-of-img{height:145px}@media(min-width:700px){.mha-of-img{height:175px}}#chooseProductImage{min-height:40px}</style>
 
