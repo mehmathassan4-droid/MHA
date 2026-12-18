@@ -1,6 +1,21 @@
 /* MHA Supabase compatibility layer. Stores the legacy app's document-shaped records
    in public.mha_documents so the existing MHA screens can be retained. */
-(function(){
+(async function(){
+  try {
+  if(!window.supabase?.createClient){
+    await new Promise((resolve,reject)=>{
+      const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
+      let index=0;
+      const next=()=>{
+        if(window.supabase?.createClient){resolve();return;}
+        if(index>=sources.length){reject(new Error('Supabase library could not load from the available CDNs.'));return;}
+        const script=document.createElement('script');script.src=sources[index++];script.async=true;
+        script.onload=()=>window.supabase?.createClient?resolve():next();
+        script.onerror=next;document.head.appendChild(script);
+      };next();
+    });
+  }
+  const supabase=window.supabase;
   const SUPABASE_URL='https://unmhvzdcycljpdlezlvw.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY='sb_publishable_jEodaHX6OSm1aE7KmmaFfg_Dn-hu-nJ';
   const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -61,4 +76,8 @@
   window.supabaseClient=sb;
   window.firebase={apps:[{}],auth:()=>auth,firestore:()=>db};
   window.firebase.firestore.FieldValue={serverTimestamp:stamp,increment:n=>({__mhaIncrement:Number(n||0)})};
+  } catch(error) {
+    window.__mhaAdapterError=error?.message||String(error);
+    console.error('MHA Supabase adapter failed:',error);
+  }
 })();
