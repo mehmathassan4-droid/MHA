@@ -25,20 +25,9 @@
 .card h2{font-size:20px}.card h3{font-size:17px}
 .field input,.field select,.field textarea{font-size:15px;min-height:44px}
 @media(max-width:600px){.table th,.table td{font-size:12px;padding:7px}.wrap{padding:9px}.card{padding:13px}}
-
-/* MHA-native selector and compact header refinements */
-.top .actions{align-self:flex-end;margin-top:13px}
-.top .brand h1{font-size:25px!important;letter-spacing:.4px}
-.top .brand .muted{font-size:14px!important;font-weight:600;color:#527561!important}
-.top .settings-icon{margin-top:8px}
-.mha-prices-page select,.mha-prices-page input,.mha-select{border:1.5px solid #cfe5d5!important;border-radius:13px!important;background:linear-gradient(180deg,#fbfffc,#eff9f2)!important;color:#176c3e!important;font-weight:700!important;min-height:46px;box-shadow:0 2px 7px rgba(23,108,62,.06)}
-.mha-prices-page select:focus,.mha-prices-page input:focus,.mha-select:focus{outline:2px solid #9ed2ae;outline-offset:1px}
-.mha-prices-page .field label{color:#245b3b}
-.mha-prices-page .field select{padding:11px 13px}
-.mha-month-picker{border:1.5px solid #cfe5d5!important;border-radius:13px!important;background:#f3faf5!important;color:#176c3e!important;font-weight:750!important;min-height:46px}
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
-<script src="./supabase-adapter.js?v=72" defer></script>
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="./supabase-adapter.js?v=63" defer></script>
 
 <style>
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);padding:8px 0;overflow-x:auto;display:flex;gap:8px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav .btn{flex:0 0 auto}.nav .btn.active{background:#176c3e;color:#fff;box-shadow:0 5px 14px rgba(22,108,62,.22)}
@@ -131,7 +120,7 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 
 <style id="mha-stable-top-polish">
 .top{position:sticky;top:0;z-index:100;isolation:isolate;overflow:hidden;min-height:82px;padding:9px 10px;margin:0 -2px 13px;border:1px solid rgba(194,224,204,.9);border-radius:0 0 17px 17px;background:linear-gradient(110deg,rgba(255,255,255,.98),rgba(239,250,243,.97) 58%,rgba(226,245,233,.96));box-shadow:0 4px 15px rgba(23,108,62,.09);backdrop-filter:blur(12px)}
-.top:before{content:"";position:absolute;z-index:-1;right:74px;top:-34px;width:165px;height:145px;opacity:.075;background-image:url('./icon-192.png?v=69');background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
+.top:before{content:"";position:absolute;z-index:-1;right:74px;top:-34px;width:165px;height:145px;opacity:.075;background-image:url('./icon-192.png?v=65');background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
 .top:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#176c3e 0%,#55ae77 45%,#d5eddd 100%);opacity:.8;pointer-events:none}
 .top .brand{gap:10px;min-width:0}
 .top .brand img{width:58px!important;height:58px!important;border-radius:15px!important;padding:3px!important;border:1px solid #d7eadf!important;box-shadow:0 2px 8px rgba(23,108,62,.10);background:rgba(255,255,255,.96)!important}
@@ -150,8 +139,8 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 <style id="mha-v51-compact-date-menu">
 .mha-date-menu select{font-size:12px;font-weight:700;color:#17452b;outline:none;min-width:0}.mha-date-menu button[data-date-plus],.mha-date-menu button[data-date-minus]{font-weight:800;box-shadow:none;cursor:pointer}.mha-date-menu button[data-date-plus]:active,.mha-date-menu button[data-date-minus]:active{transform:scale(.96);background:#d9f0df}.mha-date-host input[type=date]{min-width:0}.mha-date-host>button{white-space:nowrap}@media(max-width:420px){.mha-date-menu{left:0;max-width:calc(100vw - 24px)}.mha-date-menu select{font-size:11px;padding:7px 2px!important}}
 </style>
-<script src="./app.js?v=72" defer></script>
-<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=72",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
+<script src="./app.js?v=64" defer></script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=64",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
 
 <style id="mha-v58-compact-controls">.field{margin:8px 0}.field label{font-size:13px;margin-bottom:4px}.field input,.field select,.field textarea{padding:9px 10px;border-radius:10px;font-size:14px;min-height:38px}.btn{padding:8px 12px}.mha-of-name{font-size:14px}.mha-of-card{padding:8px}.mha-of-img{height:145px}@media(min-width:700px){.mha-of-img{height:175px}}#chooseProductImage{min-height:40px}</style>
 

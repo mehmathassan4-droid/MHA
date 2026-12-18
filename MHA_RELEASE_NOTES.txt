@@ -1,9 +1,13 @@
-MHA · AUTH AND IMAGE FIX RELEASE
+MHA STABLE RELEASE
+Based on the previously working Version 65 code.
 
-- Supabase browser library now loads from the explicit UMD build with a second CDN fallback.
-- App waits for the Supabase adapter readiness promise before initializing authentication.
-- Service worker cache version and app script versions were bumped to prevent stale login code being reused.
-- Added Continue with Google using Supabase Google OAuth. This does NOT collect or store a Gmail password. Admin must enable Google provider in Supabase and configure its Google OAuth Client ID/Secret and redirect URL.
-- Existing email + MHA password sign-in and Supabase password reset remain available.
-- Product image loader now recognizes common URL fields and nested image URL metadata while preserving the existing imageUrl field.
-- Existing Supabase project URL/key, database data, role checks, GST and pricing calculations were not intentionally changed.
+Kept unchanged:
+- Original product loading and imageUrl data path used by Order Form.
+- Existing Supabase adapter, authentication, GST calculations, pricing, orders, and database logic.
+- Existing Order Form quantity/cart logic and image full-screen viewer.
+
+Visual refinements:
+- Persistent top MHA header receives a subtle logo watermark, soft green gradient, refined spacing, and small-screen sizing.
+- Order Form image card gets a cleaner frame; full-width image display and full-screen zoom/scroll are retained.
+
+Only this clean release package should be kept as the current app bundle.

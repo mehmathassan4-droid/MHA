@@ -1,21 +1,6 @@
 /* MHA Supabase compatibility layer. Stores the legacy app's document-shaped records
    in public.mha_documents so the existing MHA screens can be retained. */
-window.__mhaAdapterReady=(async function(){
-  try {
-  if(!window.supabase?.createClient){
-    await new Promise((resolve,reject)=>{
-      const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
-      let index=0;
-      const next=()=>{
-        if(window.supabase?.createClient){resolve();return;}
-        if(index>=sources.length){reject(new Error('Supabase library could not load from the available CDNs.'));return;}
-        const script=document.createElement('script');script.src=sources[index++];script.async=true;
-        script.onload=()=>window.supabase?.createClient?resolve():next();
-        script.onerror=next;document.head.appendChild(script);
-      };next();
-    });
-  }
-  const supabase=window.supabase;
+(function(){
   const SUPABASE_URL='https://unmhvzdcycljpdlezlvw.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY='sb_publishable_jEodaHX6OSm1aE7KmmaFfg_Dn-hu-nJ';
   const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -51,7 +36,6 @@ window.__mhaAdapterReady=(async function(){
   const auth={
     onAuthStateChanged(cb){let live=true,initialDelivered=false,lastUid=null;const {data:{subscription}}=sb.auth.onAuthStateChange((_e,s)=>{if(!live)return;if(_e==='PASSWORD_RECOVERY'){window.__mhaRecovery=true;cb(mapUser(s?.user));return;}/* TOKEN_REFRESHED can fire when a mobile browser returns from Gallery. Re-rendering the app here destroys the unsaved form and sends the user to Dashboard. Only auth-state transitions may trigger the app router. */if(_e==='INITIAL_SESSION'){if(initialDelivered)return;initialDelivered=true;lastUid=s?.user?.id||null;cb(mapUser(s?.user));return;}if(_e==='SIGNED_IN'||_e==='SIGNED_OUT'||_e==='USER_UPDATED'){const nextUid=s?.user?.id||null;/* A mobile gallery can resume auth with SIGNED_IN for the SAME user. Ignore it so the active form is not destroyed. */if(nextUid===lastUid)return;lastUid=nextUid;cb(mapUser(s?.user));}});return()=>{live=false;subscription.unsubscribe();}},
     async signInWithEmailAndPassword(email,password){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;return {user:mapUser(data.user)};},
-    async signInWithGoogle(){const redirectTo=window.location.origin+window.location.pathname;const {data,error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo}});if(error)throw error;return data;},
     async createUserWithEmailAndPassword(email,password,displayName=''){const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName||email.split('@')[0]}}});if(error)throw error;return {user:mapUser(data.user),session:!!data.session};},
     async resetPasswordForEmail(email,redirectTo){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});if(error)throw error;},
     async updatePassword(password){const {error}=await sb.auth.updateUser({password});if(error)throw error;},
@@ -77,10 +61,4 @@ window.__mhaAdapterReady=(async function(){
   window.supabaseClient=sb;
   window.firebase={apps:[{}],auth:()=>auth,firestore:()=>db};
   window.firebase.firestore.FieldValue={serverTimestamp:stamp,increment:n=>({__mhaIncrement:Number(n||0)})};
-  } catch(error) {
-    window.__mhaAdapterError=error?.message||String(error);
-    console.error('MHA Supabase adapter failed:',error);
-    return false;
-  }
-  return true;
 })();
