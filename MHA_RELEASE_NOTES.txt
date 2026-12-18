@@ -1,31 +1,17 @@
-MHA SAFE UI UPDATE
-Base: MHA_STABLE_RELEASE.zip supplied by the user (the login-working baseline).
+MHA — SAFE UI + ORDER FORM IMAGE UPDATE
 
-Protected / intentionally unchanged:
-- supabase-adapter.js (byte-for-byte unchanged)
-- Supabase project URL and publishable key
-- Supabase Auth sign-in, password reset, account approval and profile logic
-- Existing account records, database collections and stored business data
-- GST methods, discount formulas, invoice calculations and product pricing logic
-- Product image upload helper and Storage bucket configuration
-- Existing SQL setup files, invoice template and app icons
+Base: MHA_STABLE_RELEASE (the user-confirmed working-login baseline).
 
-Requested UI / behavior updates:
-- Order Form store tiles stay hidden until a store name/address search is entered.
-- Store tiles use centered, slightly larger bold store names.
-- Product loading normalizes common legacy image URL field names for Order Form display.
-- Store Prices dropdowns and TP Discount selector use MHA green styling.
-- Employee Active / Inactive selector uses MHA green styling.
-- Monthly Report uses MHA-styled Month and Year selectors.
-- Admin/Worker mode-switch controls are removed; each signed-in account remains in its assigned role.
-- Header MHA and company name are slightly larger; Settings control is positioned lower.
-- Invoice Settings includes searchable, hide/show invoice list and CSV export for opening records in Microsoft Excel.
+Preserved without changes: supabase-adapter.js, Supabase URL and publishable key, authentication/session logic, account approval, database adapter, existing data, GST and pricing calculations.
 
-Cache:
-- App/service-worker cache identifiers were advanced so the browser fetches the updated UI files.
-- Supabase adapter URL/version and its code were left unchanged.
+UI and display updates:
+- Order Form store suggestions remain hidden until a store name/address search is entered; matching tiles use centered, larger bold store names.
+- Order Form product image lookup supports existing image URL/path field variants and resolves stored paths through the existing public MHA product image bucket when possible. Existing upload/save workflow is retained.
+- Store Prices store/product selectors and TP Discount use MHA green selector styling; results appear after search while All Stores / All Products options remain available to Admin.
+- Employee Active/Inactive selector retains its values and uses MHA selector styling.
+- Monthly Report month control uses the same compact MHA Month/Year picker style as the existing Date/Month/Year controls.
+- Header MHA and WASI MEDICOS text are slightly larger and clearer; header stays sticky; Admin/Worker mode-switch control is removed from the header without changing account roles or permissions.
+- About MHA developer credit has a refined decorative panel.
+- Invoice Archive has Hide/Show and Export Invoices to Excel (CSV) controls; CSV opens in Microsoft Excel.
 
-Validation:
-- JavaScript syntax checks passed for app.js, supabase-adapter.js and sw.js.
-- Supabase adapter and the login/auth code segments were compared against the supplied baseline and remain unchanged.
-- Runtime testing against the user's live Supabase project and Android device has not been performed.
+No SQL migration is included or required for these UI-only changes.
