@@ -1,0 +1,24 @@
+MHA VERSION 67 — TARGETED UI UPDATE
+
+Baseline: MHA_TARGETED_FIX_v66, compared with MHA_VERSION_64_IMAGE_STORAGE_SETUP_STICKY_BACK_UI.
+
+Changes in this build:
+1. Order Form now lists matching products even if no image URL is present. A medicine is no longer hidden solely because its image field is empty.
+2. Products with a resolvable image retain the image display and full-screen zoom viewer. Products without an image show an MHA-styled placeholder.
+3. Compact date picker now provides day tiles (1–31) and month tiles (Jan–Dec), while retaining year selection and +/- controls. Invalid days for the selected month are disabled and date commits are clamped safely.
+4. TP Discount choices use a compact MHA green button menu while preserving the original hidden select values and calculation logic.
+5. Store and product selection controls retain their search-driven options and receive MHA green styling.
+6. MHA header wordmark uses crisp, unblurred serif styling; company name is slightly more prominent.
+7. App/service-worker/icon cache version references bumped to v67.
+
+Intentionally preserved:
+- supabase-adapter.js is byte-for-byte unchanged from Version 64 and v66.
+- SUPABASE_SETUP.sql and MHA_PRODUCT_IMAGE_STORAGE_SETUP.sql are unchanged.
+- Supabase URL/key, authentication/login code, roles, database schema, product/order data logic, GST formulas and price calculations were not intentionally changed.
+- Existing Order Form stock and store-price validations remain active.
+
+Validation:
+- app.js passed Node JavaScript syntax check.
+- ZIP integrity checked after packaging.
+- Static code comparison confirms the protected adapter and SQL files are unchanged.
+- Live browser, device, Supabase Storage records, image URLs, login, and actual order submission were NOT tested in this build environment. Please test on the same deployed app before replacing the current working release.
