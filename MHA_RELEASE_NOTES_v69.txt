@@ -1,0 +1,17 @@
+MHA TARGETED UPDATE v69
+
+Changes in this build:
+1. Date picker keeps its compact outer control. Inside the panel, day/month/year values are above smaller +/- controls. Month choices display numbered labels (01 January through 12 December).
+2. Store Prices Store and Product selection menus are now MHA-styled in-app menus rather than native Android selection dialogs.
+3. Product Save includes a default-price method: TP percentage on MRP or a manual default sale price. TP percentage and calculated default price are saved with the product.
+4. Store Prices starts with the selected product's saved TP percentage. A store-specific saved price takes priority for that store; otherwise the all-store/default price or product default price is used in Order Form.
+5. Order Form image fallback retries downloading the saved image from the MHA product-image bucket when the public image URL fails.
+
+Preservation:
+- Supabase adapter, Supabase URL/key, SQL setup files, authentication, roles, existing collections, GST calculation rules and existing records are unchanged.
+- No database migration or SQL execution is required for the new product fields; TP fields are stored in existing product documents.
+
+Validation:
+- JavaScript syntax checked with node --check.
+- ZIP integrity checked after packaging.
+- Live Supabase product images, real mobile rendering and actual orders cannot be verified from this offline build environment.
