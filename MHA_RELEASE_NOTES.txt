@@ -1,10 +1,9 @@
-MHA · WASI MEDICOS — RELEASE NOTES
+MHA · AUTH AND IMAGE FIX RELEASE
 
-- Order Form store tiles now appear only after a store name/address search; matching store names are centered and easier to read.
-- Removed the Admin/Worker mode-switch controls and role badge from the top header. Admin and Worker remain separate account roles; Worker access is still restricted by the existing role checks.
-- Refined Store Prices selectors and Employee Active/Inactive selector with MHA green styling.
-- Monthly Report now uses MHA-style Month and Year selectors while retaining the existing report month value and calculations.
-- Invoice page includes a Hide/Show Invoice List control below search and an Excel-compatible CSV export action. Open the downloaded CSV directly in Excel.
-- Header MHA/company text and settings-button placement received small visual refinements.
-
-Existing Supabase connection settings, product/order data, GST calculations, pricing formulas, and invoice calculations were not intentionally changed.
+- Supabase browser library now loads from the explicit UMD build with a second CDN fallback.
+- App waits for the Supabase adapter readiness promise before initializing authentication.
+- Service worker cache version and app script versions were bumped to prevent stale login code being reused.
+- Added Continue with Google using Supabase Google OAuth. This does NOT collect or store a Gmail password. Admin must enable Google provider in Supabase and configure its Google OAuth Client ID/Secret and redirect URL.
+- Existing email + MHA password sign-in and Supabase password reset remain available.
+- Product image loader now recognizes common URL fields and nested image URL metadata while preserving the existing imageUrl field.
+- Existing Supabase project URL/key, database data, role checks, GST and pricing calculations were not intentionally changed.
