@@ -1,12 +1,13 @@
-MHA CURRENT RELEASE
-Included: app source, Supabase adapter, service worker, manifest, icons, required SQL setup scripts, and editable invoice template.
+MHA STABLE RELEASE
+Based on the previously working Version 65 code.
 
-Changes:
-- Order Form product image resolution supports legacy URL/data/path fields and Supabase public storage paths.
-- Image load failures display an actionable message instead of a blank image.
-- Store Prices uses MHA-styled searchable store/product tile menus. All Stores / Default Price and All Products are full-width green tiles; store/product choices use compact 3-column tiles.
-- TP Discount uses MHA-styled selection tiles.
-- Store Price delete confirmation uses an MHA-styled dialog.
-- Service worker cache version bumped to ensure updated app assets are fetched.
+Kept unchanged:
+- Original product loading and imageUrl data path used by Order Form.
+- Existing Supabase adapter, authentication, GST calculations, pricing, orders, and database logic.
+- Existing Order Form quantity/cart logic and image full-screen viewer.
 
-No GST calculation formulas, pricing math, authentication flow, Supabase project URL/key, or existing business data were intentionally changed.
+Visual refinements:
+- Persistent top MHA header receives a subtle logo watermark, soft green gradient, refined spacing, and small-screen sizing.
+- Order Form image card gets a cleaner frame; full-width image display and full-screen zoom/scroll are retained.
+
+Only this clean release package should be kept as the current app bundle.
