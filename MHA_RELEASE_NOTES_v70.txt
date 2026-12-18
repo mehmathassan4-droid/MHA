@@ -1,0 +1,14 @@
+MHA TARGETED UPDATE v70
+
+Changes:
+1. Sales > Current Stock now has a compact Show / Hide control for the product stock list.
+2. Stock & Purchases > Purchase Product now uses an MHA-styled product picker with product thumbnails when an image is available.
+3. Finance > Type now uses an MHA-styled green selector for salary, fuel, rent, marketing and other finance categories.
+4. Replaced browser-native confirmation prompts with MHA-styled confirmation dialogs throughout the app.
+5. Replaced browser-native alert messages with MHA-styled MHA Notice dialogs. Validation messages remain the same; for example, Daily Dispatch still requires at least one invoice to be selected.
+6. No changes to Supabase adapter, SQL setup, login/authentication, GST calculations, pricing calculations, or existing database records.
+
+Validation:
+- app.js and sw.js JavaScript syntax checked.
+- ZIP integrity checked after packaging.
+- Live Supabase data and mobile-browser runtime were not available for end-to-end testing.
