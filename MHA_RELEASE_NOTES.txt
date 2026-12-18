@@ -1,13 +1,31 @@
-MHA STABLE RELEASE
-Based on the previously working Version 65 code.
+MHA SAFE UI UPDATE
+Base: MHA_STABLE_RELEASE.zip supplied by the user (the login-working baseline).
 
-Kept unchanged:
-- Original product loading and imageUrl data path used by Order Form.
-- Existing Supabase adapter, authentication, GST calculations, pricing, orders, and database logic.
-- Existing Order Form quantity/cart logic and image full-screen viewer.
+Protected / intentionally unchanged:
+- supabase-adapter.js (byte-for-byte unchanged)
+- Supabase project URL and publishable key
+- Supabase Auth sign-in, password reset, account approval and profile logic
+- Existing account records, database collections and stored business data
+- GST methods, discount formulas, invoice calculations and product pricing logic
+- Product image upload helper and Storage bucket configuration
+- Existing SQL setup files, invoice template and app icons
 
-Visual refinements:
-- Persistent top MHA header receives a subtle logo watermark, soft green gradient, refined spacing, and small-screen sizing.
-- Order Form image card gets a cleaner frame; full-width image display and full-screen zoom/scroll are retained.
+Requested UI / behavior updates:
+- Order Form store tiles stay hidden until a store name/address search is entered.
+- Store tiles use centered, slightly larger bold store names.
+- Product loading normalizes common legacy image URL field names for Order Form display.
+- Store Prices dropdowns and TP Discount selector use MHA green styling.
+- Employee Active / Inactive selector uses MHA green styling.
+- Monthly Report uses MHA-styled Month and Year selectors.
+- Admin/Worker mode-switch controls are removed; each signed-in account remains in its assigned role.
+- Header MHA and company name are slightly larger; Settings control is positioned lower.
+- Invoice Settings includes searchable, hide/show invoice list and CSV export for opening records in Microsoft Excel.
 
-Only this clean release package should be kept as the current app bundle.
+Cache:
+- App/service-worker cache identifiers were advanced so the browser fetches the updated UI files.
+- Supabase adapter URL/version and its code were left unchanged.
+
+Validation:
+- JavaScript syntax checks passed for app.js, supabase-adapter.js and sw.js.
+- Supabase adapter and the login/auth code segments were compared against the supplied baseline and remain unchanged.
+- Runtime testing against the user's live Supabase project and Android device has not been performed.

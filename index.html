@@ -131,6 +131,17 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 .top .actions .btn{min-height:34px;padding:7px 10px;border-radius:10px;border:1px solid #d2e7d9;box-shadow:0 1px 3px rgba(23,108,62,.06)}
 @media(max-width:420px){.top{gap:6px;padding:8px 7px;min-height:72px}.top .brand{gap:7px}.top .brand img{width:49px!important;height:49px!important}.top .brand h1{font-size:19px}.top .brand .muted{font-size:10px}.top .actions{gap:4px}.top .actions .btn{padding:6px 7px;font-size:11px}.top .pill{padding:5px 6px;font-size:9px}}
 </style>
+<style id="mha-final-polish">
+.top .brand h1{font-size:25px!important;line-height:1.1;margin:0 0 3px;font-weight:850}
+.top .brand .muted{font-size:14px!important;font-weight:650;letter-spacing:.15px;color:#536c5d}
+.top .actions{align-self:center;transform:translateY(6px)}
+.mha-themed-select,.mha-select.mha-themed-select{width:100%;min-height:46px;border:1px solid #cfe5d6!important;border-radius:12px!important;background-color:#f5fbf7!important;color:#176c40!important;padding:10px 38px 10px 12px!important;font-size:14px!important;font-weight:700!important;box-shadow:0 2px 7px rgba(23,108,62,.07);outline:none}
+.mha-themed-select:focus{border-color:#18834b!important;box-shadow:0 0 0 3px rgba(24,131,75,.12)!important}
+.mha-month-picker{display:grid;grid-template-columns:1.2fr .8fr;gap:8px}
+.mha-of-img{width:100%;min-height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:#f6fbf7;border:1px solid #dceee2}
+.mha-of-img img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+@media(max-width:480px){.top .brand img{width:60px!important;height:60px!important}.top .brand h1{font-size:24px!important}.top .brand .muted{font-size:13px!important}.top .actions{transform:translateY(5px)}}
+</style>
 
 </head><body>
 <div id="app"><div class="login"><div class="card login-card"><div class="brand"><img src="./icon-192.png?v=61" alt="MHA App Logo" style="width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;padding:2px;border:1px solid #d8eadf"><div><h1>MHA</h1><div class="muted">WASI MEDICOS</div></div></div><div class="notice mha-loading" role="status">MHA is loading</div></div></div></div>
@@ -139,8 +150,8 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 <style id="mha-v51-compact-date-menu">
 .mha-date-menu select{font-size:12px;font-weight:700;color:#17452b;outline:none;min-width:0}.mha-date-menu button[data-date-plus],.mha-date-menu button[data-date-minus]{font-weight:800;box-shadow:none;cursor:pointer}.mha-date-menu button[data-date-plus]:active,.mha-date-menu button[data-date-minus]:active{transform:scale(.96);background:#d9f0df}.mha-date-host input[type=date]{min-width:0}.mha-date-host>button{white-space:nowrap}@media(max-width:420px){.mha-date-menu{left:0;max-width:calc(100vw - 24px)}.mha-date-menu select{font-size:11px;padding:7px 2px!important}}
 </style>
-<script src="./app.js?v=64" defer></script>
-<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=64",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
+<script src="./app.js?v=65" defer></script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=65",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
 
 <style id="mha-v58-compact-controls">.field{margin:8px 0}.field label{font-size:13px;margin-bottom:4px}.field input,.field select,.field textarea{padding:9px 10px;border-radius:10px;font-size:14px;min-height:38px}.btn{padding:8px 12px}.mha-of-name{font-size:14px}.mha-of-card{padding:8px}.mha-of-img{height:145px}@media(min-width:700px){.mha-of-img{height:175px}}#chooseProductImage{min-height:40px}</style>
 
