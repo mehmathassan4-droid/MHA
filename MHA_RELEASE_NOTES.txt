@@ -1,13 +1,10 @@
-MHA STABLE RELEASE
-Based on the previously working Version 65 code.
+MHA · WASI MEDICOS — RELEASE NOTES
 
-Kept unchanged:
-- Original product loading and imageUrl data path used by Order Form.
-- Existing Supabase adapter, authentication, GST calculations, pricing, orders, and database logic.
-- Existing Order Form quantity/cart logic and image full-screen viewer.
+- Order Form store tiles now appear only after a store name/address search; matching store names are centered and easier to read.
+- Removed the Admin/Worker mode-switch controls and role badge from the top header. Admin and Worker remain separate account roles; Worker access is still restricted by the existing role checks.
+- Refined Store Prices selectors and Employee Active/Inactive selector with MHA green styling.
+- Monthly Report now uses MHA-style Month and Year selectors while retaining the existing report month value and calculations.
+- Invoice page includes a Hide/Show Invoice List control below search and an Excel-compatible CSV export action. Open the downloaded CSV directly in Excel.
+- Header MHA/company text and settings-button placement received small visual refinements.
 
-Visual refinements:
-- Persistent top MHA header receives a subtle logo watermark, soft green gradient, refined spacing, and small-screen sizing.
-- Order Form image card gets a cleaner frame; full-width image display and full-screen zoom/scroll are retained.
-
-Only this clean release package should be kept as the current app bundle.
+Existing Supabase connection settings, product/order data, GST calculations, pricing formulas, and invoice calculations were not intentionally changed.
