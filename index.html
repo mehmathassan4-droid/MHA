@@ -162,7 +162,7 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 .mha-fin-type-picker{position:relative;margin-top:6px}.mha-fin-type-trigger{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #c8e2d0;border-radius:11px;background:linear-gradient(180deg,#fbfffc,#eff9f2);color:#174e30;text-align:left;font-weight:750}.mha-fin-type-trigger>span:nth-child(2){flex:1}.mha-fin-type-trigger>b{font-size:18px}.mha-fin-type-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#dff1e5;color:#176b40;font-weight:900}.mha-fin-type-menu{position:absolute;z-index:10040;top:calc(100% + 5px);left:0;right:0;max-height:270px;overflow:auto;padding:6px;border:1px solid #c9e2d1;border-radius:12px;background:#fbfffc;box-shadow:0 12px 28px rgba(18,76,40,.2)}.mha-fin-type-menu[hidden]{display:none}.mha-fin-type-menu button{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:8px;background:transparent;color:#17452b;text-align:left;font-size:13px}.mha-fin-type-menu button>span{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#e5f4e9;color:#176b40;font-weight:900}.mha-fin-type-menu button>b{margin-left:auto;color:#176b40}.mha-fin-type-menu button.active{background:#e5f4e9;font-weight:850}
 </style>
 
-<style id="mha-v71-order-finance-dialog-polish">
+<style id="mha-v73-order-form-catalog-price-quantity">
 /* Clearer MHA finance type picker and Pakistani currency label */
 .mha-fin-type-trigger{min-height:52px!important;padding:10px 13px!important;font-size:17px!important;font-weight:850!important;gap:12px!important}
 .mha-fin-type-icon{width:36px!important;height:36px!important;border-radius:10px!important;font-size:14px!important;font-weight:900!important;flex:0 0 36px}
@@ -176,6 +176,20 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 .mha-dialog h3{font-size:20px!important;line-height:1.25!important;margin:12px 0 8px!important}
 .mha-dialog p{font-size:15.5px!important;line-height:1.55!important}
 .mha-dialog-actions button{font-size:15px!important;min-height:42px!important}
+/* v73: cleaner product heading, one price label, larger complete product photo */
+.mha-of-heading{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:8px!important;margin:2px 0 10px!important}
+.mha-of-titleblock{min-width:0!important;flex:1!important}
+.mha-of-name{font-size:20px!important;font-weight:850!important;line-height:1.28!important;color:#174d32!important;margin:2px 0 3px!important}
+.mha-of-catalog{font-size:13px!important;color:#667b6d!important;font-weight:650!important;margin-top:3px!important}
+.mha-of-mrp-top{flex:0 0 auto!important;text-align:right!important;padding:5px 8px!important;border-radius:9px!important;background:#f1f8f3!important;border:1px solid #e0eee4!important}
+.mha-of-mrp-top small{display:block!important;color:#718078!important;font-size:10px!important}
+.mha-of-mrp-top b{font-size:13px!important;color:#52675b!important}
+.mha-of-img{height:300px!important;min-height:270px!important;max-height:440px!important}
+.mha-of-img img{width:100%!important;height:100%!important;object-fit:contain!important}
+.mha-of-price-strip{grid-template-columns:1fr!important}
+.mha-of-price-strip span{font-size:14px!important;font-weight:750!important}
+.mha-of-price-strip span b{font-size:18px!important}
+.mha-of-image-scroll img{width:auto!important;height:auto!important;max-width:100%!important;max-height:calc(100dvh - 112px)!important;object-fit:contain!important;margin:auto!important}
 /* Order Form: prominent MRP / TP values, quantity and Add to Order */
 .mha-of-card{padding:12px!important;gap:0}
 .mha-of-img{min-height:180px!important;max-height:420px!important;background:#f7fbf8!important;border:1px solid #e1eee5!important}
@@ -199,7 +213,7 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 <style id="mha-v51-compact-date-menu">
 .mha-date-menu select{font-size:12px;font-weight:700;color:#17452b;outline:none;min-width:0}.mha-date-menu button[data-date-plus],.mha-date-menu button[data-date-minus]{font-weight:800;box-shadow:none;cursor:pointer}.mha-date-menu button[data-date-plus]:active,.mha-date-menu button[data-date-minus]:active{transform:scale(.96);background:#d9f0df}.mha-date-host input[type=date]{min-width:0}.mha-date-host>button{white-space:nowrap}@media(max-width:420px){.mha-date-menu{left:0;max-width:calc(100vw - 24px)}.mha-date-menu select{font-size:11px;padding:7px 2px!important}}
 </style>
-<script src="./app.js?v=71" defer></script>
+<script src="./app.js?v=73" defer></script>
 <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=71",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
 
 <style id="mha-v58-compact-controls">.field{margin:8px 0}.field label{font-size:13px;margin-bottom:4px}.field input,.field select,.field textarea{padding:9px 10px;border-radius:10px;font-size:14px;min-height:38px}.btn{padding:8px 12px}.mha-of-name{font-size:14px}.mha-of-card{padding:8px}.mha-of-img{height:145px}@media(min-width:700px){.mha-of-img{height:175px}}#chooseProductImage{min-height:40px}</style>
