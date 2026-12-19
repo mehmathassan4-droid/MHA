@@ -213,7 +213,7 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 <style id="mha-v51-compact-date-menu">
 .mha-date-menu select{font-size:12px;font-weight:700;color:#17452b;outline:none;min-width:0}.mha-date-menu button[data-date-plus],.mha-date-menu button[data-date-minus]{font-weight:800;box-shadow:none;cursor:pointer}.mha-date-menu button[data-date-plus]:active,.mha-date-menu button[data-date-minus]:active{transform:scale(.96);background:#d9f0df}.mha-date-host input[type=date]{min-width:0}.mha-date-host>button{white-space:nowrap}@media(max-width:420px){.mha-date-menu{left:0;max-width:calc(100vw - 24px)}.mha-date-menu select{font-size:11px;padding:7px 2px!important}}
 </style>
-<script src="./app.js?v=73" defer></script>
+<script src="./app.js?v=74" defer></script>
 <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(new URL("./sw.js?v=71",document.baseURI),{scope:new URL("./",document.baseURI).pathname,updateViaCache:"none"}).catch(err=>console.warn("MHA service worker registration failed",err)));</script></body></html>
 
 <style id="mha-v58-compact-controls">.field{margin:8px 0}.field label{font-size:13px;margin-bottom:4px}.field input,.field select,.field textarea{padding:9px 10px;border-radius:10px;font-size:14px;min-height:38px}.btn{padding:8px 12px}.mha-of-name{font-size:14px}.mha-of-card{padding:8px}.mha-of-img{height:145px}@media(min-width:700px){.mha-of-img{height:175px}}#chooseProductImage{min-height:40px}</style>
@@ -257,4 +257,38 @@ body{background:linear-gradient(180deg,#fbfffc,#eaf7ef)!important;color:#183b2a}
 </style>
 
 <style id="mha-v67-tp-menu">.mha-tp-menu{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.mha-tp-menu button{border:1px solid #cfe4d5;background:#f3faf5;color:#176b40;border-radius:9px;padding:8px 12px;min-width:48px;font-size:12px;font-weight:750}.mha-tp-menu button.active{background:#18834b;color:#fff;border-color:#18834b;box-shadow:0 2px 6px rgba(23,108,62,.16)}
+</style>
+
+<style id="mha-v74-order-stock-and-list-polish">
+.mha-of-name{font-size:21px!important;font-weight:950!important;line-height:1.25!important;color:#124d30!important}
+.mha-of-catalog{font-size:14px!important;font-weight:750!important;color:#4e6d5a!important}
+.mha-of-availability{display:inline-flex;margin-top:6px;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:850;letter-spacing:.1px}
+.mha-of-availability.is-available{background:#e5f6e9;color:#16733f;border:1px solid #bfe2c9}
+.mha-of-availability.is-out{background:#fff0ef;color:#b3261e;border:1px solid #f0c9c6}
+.mha-of-img{height:315px!important;min-height:300px!important;aspect-ratio:4/5!important}
+.mha-of-img img{object-fit:contain!important}
+.mha-of-purchase-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:stretch;margin-top:10px}
+.mha-of-price-strip{min-height:70px;display:flex;align-items:center;padding:9px 10px!important;border:1px solid #d7e9dd;border-radius:12px;background:#f2faf5}
+.mha-of-price-strip span{display:flex;flex-direction:column;gap:5px;font-size:12px!important;color:#42624f}
+.mha-of-price-strip span b{font-size:17px!important;color:#176c3e}
+.mha-of-qty{display:flex!important;flex-direction:column;gap:5px!important;margin:0!important;padding:8px;border:1px solid #d7e9dd;border-radius:12px;background:#f8fcf9}
+.mha-of-qty>label{font-size:12px;font-weight:800;color:#42624f}
+.mha-of-qty-controls{display:flex;align-items:center;gap:5px}
+.mha-of-qty button{width:34px!important;min-width:34px!important;height:36px!important;min-height:36px!important;font-size:20px!important;border-radius:9px!important}
+.mha-of-qty input{width:48px!important;min-width:0;min-height:36px!important;height:36px!important;padding:3px!important;font-size:16px!important}
+.mha-of-add{width:100%;min-height:52px!important;margin-top:10px!important;font-size:17px!important;font-weight:850!important;border-radius:12px!important}
+.mha-product-card{padding:8px!important;border-radius:10px!important}
+.mha-product-title{margin-bottom:5px!important;gap:6px!important}
+.mha-product-title b{font-size:16px!important}
+.mha-product-meta{gap:4px 7px!important}
+.mha-product-meta small{font-size:11px!important}
+.mha-product-meta b{font-size:14px!important;line-height:1.2!important}
+.mha-product-actions{margin-top:5px!important}
+.mha-product-actions .btn{min-height:28px!important;padding:4px 9px!important;font-size:12px!important}
+.mha-store-tile{padding:7px 5px!important;font-size:13px!important;line-height:1.2!important}
+.mha-store-tile b{font-size:14px!important}
+.mha-store-tile small{font-size:11px!important}
+.table td{font-size:14px!important;line-height:1.25!important;padding:7px 8px!important}
+.table th{font-size:13px!important;padding:7px 8px!important}
+@media(max-width:390px){.mha-of-img{height:285px!important;min-height:270px!important}.mha-of-purchase-row{gap:6px}.mha-of-price-strip span b{font-size:15px!important}.mha-of-qty{padding:6px}.mha-of-qty button{width:30px!important;min-width:30px!important}.mha-of-qty input{width:42px!important}}
 </style>
