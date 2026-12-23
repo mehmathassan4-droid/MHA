@@ -38,7 +38,7 @@
     async signInWithEmailAndPassword(email,password){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;return {user:mapUser(data.user)};},
     async createUserWithEmailAndPassword(email,password,displayName=''){const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName||email.split('@')[0]}}});if(error)throw error;return {user:mapUser(data.user),session:!!data.session};},
     async resetPasswordForEmail(email,redirectTo){const target=redirectTo||`${window.location.origin}${window.location.pathname}`;const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:target});if(error)throw error;},
-    async signInWithGoogle(redirectTo){const target=redirectTo||`${window.location.origin}${window.location.pathname}`;const {data,error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:target}});if(error)throw error;return data;},
+    async signInWithEmailLink(email,redirectTo){const target=redirectTo||`${window.location.origin}${window.location.pathname}`;const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:target,shouldCreateUser:false}});if(error)throw error;},
     async updatePassword(password){const {error}=await sb.auth.updateUser({password});if(error)throw error;},
     async signOut(){const {error}=await sb.auth.signOut();if(error)throw error;},
     async currentUser(){const {data}=await sb.auth.getUser();return mapUser(data.user);}
