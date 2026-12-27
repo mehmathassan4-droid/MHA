@@ -43,16 +43,18 @@
     activeLoginRequestId(){try{return sessionStorage.getItem('mha_active_login_request')||''}catch(_){return '';}},
     async createLoginRequest(requestedRole,displayName){
       const {data,error}=await sb.rpc('mha_create_login_request',{p_requested_role:requestedRole,p_display_name:displayName});
-      if(error)throw error;
-      const id=data?.id||data?.request_id||data;
-      if(!id)throw new Error('The login request could not be created in Supabase.');
+      if(error)throw new Error('Main Owner approval request could not be created: '+(error.message||String(error)));
+      const row=Array.isArray(data)?data[0]:data;
+      const id=row&&typeof row==='object'?(row.id||row.request_id||row.login_request_id):row;
+      if(!id)throw new Error('Supabase verified the email but returned no login request ID. Check the mha_create_login_request SQL function and its return value.');
       try{sessionStorage.setItem('mha_active_login_request',String(id))}catch(_){}
       return {id:String(id)};
     },
     async getLoginRequest(requestId){
       const {data,error}=await sb.rpc('mha_get_login_request',{p_request_id:requestId});
-      if(error)throw error;
-      return data||null;
+      if(error)throw new Error('Could not check the Main Owner approval status: '+(error.message||String(error)));
+      const row=Array.isArray(data)?data[0]:data;
+      return row?.request||row||null;
     },
     async listLoginRequests(){
       const {data,error}=await sb.rpc('mha_list_login_requests');
