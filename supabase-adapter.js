@@ -26,7 +26,7 @@
       return rows;
     }
     async get(){const rows=await this._rows();if(this.id)return {exists:!!rows[0],id:this.id,data:()=>clone(rows[0]?.data||{})};return {docs:rows.map(snapDoc),empty:!rows.length,size:rows.length};}
-    async set(data,opts={}){const id=String(this.id||crypto.randomUUID());let payload=clone(data||{});if(this.col==='profiles'&&!opts.merge){const {data:sessionData}=await sb.auth.getSession();if(!sessionData.session){const {error:rpcError}=await sb.rpc('mha_create_profile_request',{p_user_id:id,p_email:payload.email,p_requested_role:payload.requestedRole||'booker',p_display_name:payload.displayName||''});if(rpcError)throw rpcError;return {id};}}if(opts.merge){const old=await this.get().catch(()=>({exists:false,data:()=>({})}));payload={...(old.exists?old.data():{}),...payload};}const {error}=await sb.from('mha_documents').upsert({collection:this.col,id,data:payload,updated_at:stamp()},{onConflict:'collection,id'});if(error)throw error;return {id};}
+    async set(data,opts={}){const id=String(this.id||crypto.randomUUID());let payload=clone(data||{});if(this.col==='profiles'&&!opts.merge){const {data:sessionData}=await sb.auth.getSession();if(!sessionData.session){const {error:rpcError}=await sb.rpc('mha_create_profile_request',{p_user_id:id,p_email:payload.email,p_requested_role:payload.requestedRole||'booker',p_display_name:payload.displayName||null});if(rpcError)throw rpcError;return {id};}}if(opts.merge){const old=await this.get().catch(()=>({exists:false,data:()=>({})}));payload={...(old.exists?old.data():{}),...payload};}const {error}=await sb.from('mha_documents').upsert({collection:this.col,id,data:payload,updated_at:stamp()},{onConflict:'collection,id'});if(error)throw error;return {id};}
     async add(data){const id=crypto.randomUUID();await this.doc(id).set(data);return {id};}
     async update(data){const old=await this.get();if(!old.exists)throw new Error(`Record ${this.id} does not exist in ${this.col}`);const current=old.data(),next={...current};for(const [k,v] of Object.entries(data||{})){if(v&&typeof v==='object'&&v.__mhaIncrement!==undefined)next[k]=Number(current[k]||0)+Number(v.__mhaIncrement);else next[k]=v;}return this.set(next);}
     async delete(){const {error}=await sb.from('mha_documents').delete().eq('collection',this.col).eq('id',String(this.id));if(error)throw error;}
@@ -38,9 +38,45 @@
     async signInWithEmailAndPassword(email,password){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;return {user:mapUser(data.user)};},
     async createUserWithEmailAndPassword(email,password,displayName=''){const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName||email.split('@')[0]}}});if(error)throw error;return {user:mapUser(data.user),session:!!data.session};},
     async resetPasswordForEmail(email,redirectTo){const target=redirectTo||`${window.location.origin}${window.location.pathname}`;const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:target});if(error)throw error;},
+    async sendEmailOtp(email){const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error)throw error;},
+    async verifyEmailOtp(email,token){const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});if(error)throw error;return {user:mapUser(data.user),session:!!data.session};},
+    activeLoginRequestId(){try{return sessionStorage.getItem('mha_active_login_request')||''}catch(_){return '';}},
+    async createLoginRequest(requestedRole,displayName){
+      const {data,error}=await sb.rpc('mha_create_login_request',{p_requested_role:requestedRole,p_display_name:displayName});
+      if(error)throw error;
+      const id=data?.id||data?.request_id||data;
+      if(!id)throw new Error('The login request could not be created in Supabase.');
+      try{sessionStorage.setItem('mha_active_login_request',String(id))}catch(_){}
+      return {id:String(id)};
+    },
+    async getLoginRequest(requestId){
+      const {data,error}=await sb.rpc('mha_get_login_request',{p_request_id:requestId});
+      if(error)throw error;
+      return data||null;
+    },
+    async listLoginRequests(){
+      const {data,error}=await sb.rpc('mha_list_login_requests');
+      if(error)throw error;
+      return Array.isArray(data)?data:(Array.isArray(data?.requests)?data.requests:[]);
+    },
+    async approveLoginRequest(requestId){
+      const {data,error}=await sb.rpc('mha_approve_login_request',{p_request_id:requestId});
+      if(error)throw error;
+      return data;
+    },
+    async rejectLoginRequest(requestId){
+      const {data,error}=await sb.rpc('mha_reject_login_request',{p_request_id:requestId});
+      if(error)throw error;
+      return data;
+    },
+    async endLoginRequest(){
+      const id=this.activeLoginRequestId();
+      if(id){try{await sb.rpc('mha_end_login_request',{p_request_id:id})}catch(e){console.warn('Could not close MHA login request:',e)}}
+      try{sessionStorage.removeItem('mha_active_login_request')}catch(_){}
+    },
     async signInWithEmailLink(email,redirectTo){const target=redirectTo||`${window.location.origin}${window.location.pathname}`;const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:target,shouldCreateUser:false}});if(error)throw error;},
     async updatePassword(password){const {error}=await sb.auth.updateUser({password});if(error)throw error;},
-    async signOut(){const {error}=await sb.auth.signOut();if(error)throw error;},
+    async signOut(){await this.endLoginRequest();const {error}=await sb.auth.signOut();if(error)throw error;},
     async currentUser(){const {data}=await sb.auth.getUser();return mapUser(data.user);}
   };
   window.mhaUploadProductImage=async(file,productId)=>{
