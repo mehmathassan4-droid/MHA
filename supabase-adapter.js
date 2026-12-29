@@ -71,6 +71,26 @@
       if(error)throw error;
       return data;
     },
+    async disableLoginRequest(requestId){
+      const {data,error}=await sb.rpc('mha_disable_login_request',{p_request_id:requestId});
+      if(error)throw error;
+      return data;
+    },
+    async setOrderLockPassword(password){
+      const {data,error}=await sb.rpc('mha_set_order_lock_password',{p_password:password});
+      if(error)throw error;
+      return data;
+    },
+    async verifyOrderLockPassword(password){
+      const {data,error}=await sb.rpc('mha_verify_order_lock_password',{p_password:password});
+      if(error)throw error;
+      return data===true;
+    },
+    async hasOrderLockPassword(){
+      const {data,error}=await sb.rpc('mha_has_order_lock_password');
+      if(error)throw error;
+      return data===true;
+    },
     async endLoginRequest(){
       const id=this.activeLoginRequestId();
       if(id){try{await sb.rpc('mha_end_login_request',{p_request_id:id})}catch(e){console.warn('Could not close MHA login request:',e)}}
