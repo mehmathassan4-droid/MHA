@@ -40,14 +40,17 @@
     async resetPasswordForEmail(email,redirectTo){const target=redirectTo||`${window.location.origin}${window.location.pathname}`;const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:target});if(error)throw error;},
     async sendEmailOtp(email){const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error)throw error;},
     async verifyEmailOtp(email,token){const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});if(error)throw error;return {user:mapUser(data.user),session:!!data.session};},
-    activeLoginRequestId(){try{return sessionStorage.getItem('mha_active_login_request')||''}catch(_){return '';}},
+    activeLoginRequestId(){
+      try{const key='mha_active_login_request';let id=localStorage.getItem(key)||'';if(!id){id=sessionStorage.getItem(key)||'';if(id)localStorage.setItem(key,id);}return id;}
+      catch(_){try{return sessionStorage.getItem('mha_active_login_request')||''}catch(__){return '';}}
+    },
     async createLoginRequest(requestedRole,displayName){
       const {data,error}=await sb.rpc('mha_create_login_request',{p_requested_role:requestedRole,p_display_name:displayName});
       if(error)throw new Error('Main Owner approval request could not be created: '+(error.message||String(error)));
       const row=Array.isArray(data)?data[0]:data;
       const id=row&&typeof row==='object'?(row.id||row.request_id||row.login_request_id):row;
       if(!id)throw new Error('Supabase verified the email but returned no login request ID. Check the mha_create_login_request SQL function and its return value.');
-      try{sessionStorage.setItem('mha_active_login_request',String(id))}catch(_){}
+      try{localStorage.setItem('mha_active_login_request',String(id));sessionStorage.setItem('mha_active_login_request',String(id))}catch(_){try{sessionStorage.setItem('mha_active_login_request',String(id))}catch(__){}}
       return {id:String(id)};
     },
     async getLoginRequest(requestId){
@@ -94,6 +97,7 @@
     async endLoginRequest(){
       const id=this.activeLoginRequestId();
       if(id){try{await sb.rpc('mha_end_login_request',{p_request_id:id})}catch(e){console.warn('Could not close MHA login request:',e)}}
+      try{localStorage.removeItem('mha_active_login_request')}catch(_){}
       try{sessionStorage.removeItem('mha_active_login_request')}catch(_){}
     },
     async signInWithEmailLink(email,redirectTo){const target=redirectTo||`${window.location.origin}${window.location.pathname}`;const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:target,shouldCreateUser:false}});if(error)throw error;},
